@@ -4,7 +4,11 @@ import {
   ProxyOptions,
   getProxyRequestHeaders,
   RequestHeaders,
+  getRequestWebStream,
+  readRawBody,
+  sendProxy
 } from 'h3';
+import { evaluateMissionGate, computeBodyDigest } from './mission';
 
 const PayloadMethods = new Set(['PATCH', 'POST', 'PUT', 'DELETE']);
 
@@ -87,6 +91,20 @@ export async function specificProxyRequest(
       url: target,
       headers: headerObj,
     });
+  }
+
+  // MISSION GATE: Evaluate state-changing requests before forwarding
+  if (PayloadMethods.has(method)) {
+    const isAllowed = await evaluateMissionGate({
+      method: method,
+      targetUrl: target,
+      headers: headerObj as Record<string, string>,
+      bodyDigest: computeBodyDigest(body),
+    });
+
+    if (!isAllowed) {
+      throw new Error(`Mission Gate denied consequential request to ${target}`);
+    }
   }
 
   return sendProxy(event, target, {

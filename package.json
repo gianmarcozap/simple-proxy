@@ -16,6 +16,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@gomission/mcp": "^0.2.1",
     "h3": "^1.15.1",
     "jose": "^5.10.0",
     "nitropack": "^2.11.9"
@@ -28,7 +29,8 @@
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-import-resolver-typescript": "^3.10.0",
-    "eslint-plugin-prettier": "^5.2.6"
+    "eslint-plugin-prettier": "^5.2.6",
+    "vitest": "^4.1.10"
   },
   "pnpm": {
     "overrides": {
